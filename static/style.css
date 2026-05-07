@@ -1,0 +1,14 @@
+
+body {
+    background-color: #f8f9fa;
+    font-family: 'Inter', sans-serif;
+}
+.navbar {
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+}
+.card {
+    transition: transform 0.2s ease-in-out;
+}
+.card:hover {
+    transform: translateY(-5px);
+}

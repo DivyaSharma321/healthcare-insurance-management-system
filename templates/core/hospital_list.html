@@ -1,0 +1,28 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="text-success mb-4"><i class="fa-solid fa-hospital-user"></i> Network Hospitals</h2>
+<div class="row g-4">
+    {% for hospital in hospitals %}
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+                <h5 class="card-title fw-bold text-dark">{{ hospital.name }}</h5>
+                <p class="text-muted"><i class="fa-solid fa-location-dot"></i> {{ hospital.city }}</p>
+                <p>{{ hospital.address }}</p>
+                <p><strong><i class="fa-solid fa-phone"></i></strong> {{ hospital.contact_number }}</p>
+            </div>
+            <div class="card-footer bg-white border-0 text-center pb-3">
+                {% if hospital.network_status == 'In-Network' %}
+                <span class="badge bg-success w-100 p-2">In-Network</span>
+                {% else %}
+                <span class="badge bg-secondary w-100 p-2">Out-of-Network</span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p class="text-center text-muted">No network hospitals available.</p>
+    {% endfor %}
+</div>
+{% endblock %}

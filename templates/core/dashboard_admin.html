@@ -1,0 +1,30 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="text-primary mb-4"><i class="fa-solid fa-gauge"></i> Admin Dashboard</h2>
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card bg-info text-white shadow p-4 text-center border-0">
+            <h3><i class="fa-solid fa-file-contract"></i> Policies</h3>
+            <h1>{{ policies_count }}</h1>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-danger text-white shadow p-4 text-center border-0">
+            <h3><i class="fa-solid fa-file-invoice"></i> Claims</h3>
+            <h1>{{ claims_count }}</h1>
+        </div>
+    </div>
+</div>
+<div class="row g-3">
+    <div class="col-md-3">
+        <a href="{% url 'policy_list' %}" class="btn btn-outline-primary w-100 p-3 shadow-sm">Manage Policies</a>
+    </div>
+    <div class="col-md-3">
+        <a href="{% url 'claim_management' %}" class="btn btn-outline-danger w-100 p-3 shadow-sm">Manage Claims</a>
+    </div>
+    <div class="col-md-3">
+        <a href="{% url 'hospital_list' %}" class="btn btn-outline-success w-100 p-3 shadow-sm">Manage Hospitals</a>
+    </div>
+</div>
+{% endblock %}

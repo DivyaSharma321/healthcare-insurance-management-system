@@ -1,0 +1,27 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="text-primary mb-4"><i class="fa-regular fa-user"></i> Customer Dashboard</h2>
+<p>Welcome, {{ user.first_name }} {{ user.last_name }}!</p>
+
+<div class="row g-3 mt-4">
+    <div class="col-md-4">
+        <div class="card shadow-sm p-4 text-center border-0">
+            <h4 class="text-secondary">My Policies</h4>
+            <a href="{% url 'policy_list' %}" class="btn btn-primary mt-2">View</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm p-4 text-center border-0">
+            <h4 class="text-secondary">My Claims</h4>
+            <a href="{% url 'claim_management' %}" class="btn btn-danger mt-2">View/Apply</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm p-4 text-center border-0">
+            <h4 class="text-secondary">Network Hospitals</h4>
+            <a href="{% url 'hospital_list' %}" class="btn btn-success mt-2">Search</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

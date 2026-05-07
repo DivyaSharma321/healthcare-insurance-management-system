@@ -1,0 +1,29 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="text-primary mb-4"><i class="fa-solid fa-file-shield"></i> Insurance Policies</h2>
+<div class="table-responsive bg-white shadow-sm rounded p-3">
+    <table class="table table-hover align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Policy Name</th>
+                <th>Premium</th>
+                <th>Coverage Amount</th>
+                <th>Duration (Months)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for policy in policies %}
+            <tr>
+                <td class="fw-bold">{{ policy.policy_name }}</td>
+                <td><span class="badge bg-success">₹{{ policy.premium_amount }}</span></td>
+                <td>₹{{ policy.coverage_amount }}</td>
+                <td>{{ policy.duration_months }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4" class="text-center text-muted">No policies available.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

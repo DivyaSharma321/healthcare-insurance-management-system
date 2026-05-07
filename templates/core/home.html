@@ -1,0 +1,15 @@
+
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="row align-items-center">
+    <div class="col-md-6">
+        <h1 class="display-4 fw-bold text-primary">Secure Your Health, Secure Your Future</h1>
+        <p class="lead">Protect yourself and your family with our comprehensive health insurance plans.</p>
+        <a href="{% url 'register' %}" class="btn btn-warning btn-lg shadow">Get Started</a>
+    </div>
+    <div class="col-md-6 mt-4 mt-md-0">
+        <img src="{% static 'images/hero_banner.png' %}" class="img-fluid rounded shadow" alt="Healthcare">
+    </div>
+</div>
+{% endblock %}
